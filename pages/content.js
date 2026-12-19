@@ -11,6 +11,7 @@ export const settings = {
 
 export const thumbnails = [
   { title: "How I made 100B on DonutSMP", image_url: "/thumbnails/donutsmp-100b.jpg" },
+  { title: "Minecraft Bingo", image_url: "/thumbnails/bingo.jpg" },
   { title: "Admin Abuse", image_url: "/thumbnails/admin-abuse.jpg" },
   { title: "The Purge", image_url: "/thumbnails/the-purge.jpg" },
   { title: "King", image_url: "/thumbnails/king.jpg" },
