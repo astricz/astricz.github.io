@@ -1,8 +1,9 @@
-import { createRoot } from "react-dom/client";
-import PortfolioPage from "@/components/site/PortfolioPage";
-import { settings, thumbnails } from "./content";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import App from "./App";
+import "./fonts.css";
 import "@/index.css";
 
-createRoot(document.getElementById("root")).render(
-  <PortfolioPage settings={settings} thumbnails={thumbnails} />
-);
+const root = document.getElementById("root");
+// The published page arrives already drawn (see build.mjs), so this only makes it interactive.
+if (root.firstElementChild) hydrateRoot(root, <App />);
+else createRoot(root).render(<App />);

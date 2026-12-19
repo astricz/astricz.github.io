@@ -60,6 +60,8 @@ export default function ThumbnailLightbox({ items, index, onClose, onStep, retur
                     />
                   ) : (
                     <Image
+                      sizes="calc(100vw - 40px)"
+                      srcSet={thumb.image_srcset}
                       src={thumb.image_url}
                       alt={thumb.title || "Minecraft thumbnail"}
                       fittingType="fit"

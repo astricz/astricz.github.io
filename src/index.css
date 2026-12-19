@@ -144,6 +144,25 @@
   filter: blur(110px) saturate(1.6);
 }
 
+.ambient-glow {
+  background-image: var(--light);
+  background-size: 100% 100%;
+  filter: brightness(var(--dim));
+}
+
+/* A live blur this size is slow on phones, so they get a picture of it that is already blurred. */
+@media (max-width: 767px), (pointer: coarse) {
+  .ambient-light:has(.has-soft) {
+    filter: none;
+  }
+
+  .ambient-glow.has-soft {
+    inset: -61.5% -34.8%;
+    background-image: var(--soft-light);
+    filter: none;
+  }
+}
+
 #contact {
   overflow-y: clip;
 }

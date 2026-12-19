@@ -22,6 +22,8 @@ function WorkItem({ thumb, wide, onOpen }) {
           </span>
         )}
         <Image
+          sizes={`(min-width: 640px) ${wide ? "92vw" : "46vw"}, calc(100vw - 40px)`}
+          srcSet={thumb.image_srcset}
           src={thumb.image_url}
           alt={thumb.title || "Minecraft thumbnail"}
           loading="lazy"

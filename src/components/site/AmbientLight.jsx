@@ -6,6 +6,13 @@ const HOLD_MS = 700;
 
 const smallCache = new Map();
 
+// Lights made when the site was built: { src, soft, dim } by image address. They need no download.
+const readyLights = new Map();
+
+export function addLights(lights) {
+  for (const [url, light] of Object.entries(lights)) readyLights.set(url, light);
+}
+
 // A tiny copy is all the blur needs. Its average brightness is measured too, so a mostly white
 // thumbnail gives a dimmer light and the white text on top stays readable.
 export function loadSmall(url) {
@@ -39,9 +46,10 @@ export function loadSmall(url) {
 }
 
 function GlowLayer({ url, fade }) {
-  const [light, setLight] = useState(null);
+  const [light, setLight] = useState(() => readyLights.get(url) ?? null);
 
   useEffect(() => {
+    if (readyLights.has(url)) return undefined;
     let active = true;
     loadSmall(url).then((small) => {
       if (active) setLight(small);
@@ -55,11 +63,11 @@ function GlowLayer({ url, fade }) {
 
   return (
     <div
-      className={`absolute inset-0 ${fade ? "ambient-layer" : ""}`}
+      className={`ambient-glow absolute inset-0 ${light.soft ? "has-soft" : ""} ${fade ? "ambient-layer" : ""}`}
       style={{
-        backgroundImage: `url("${light.src}")`,
-        backgroundSize: "100% 100%",
-        filter: `brightness(${light.dim})`,
+        "--light": `url("${light.src}")`,
+        "--soft-light": light.soft ? `url("${light.soft}")` : undefined,
+        "--dim": light.dim,
       }}
     />
   );

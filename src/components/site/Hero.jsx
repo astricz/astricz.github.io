@@ -1,10 +1,30 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Image } from "@/components/ui/image";
 import ThumbPlaceholder from "@/components/site/ThumbPlaceholder";
 import AmbientLight from "@/components/site/AmbientLight";
 
+// How wide the images are on screen, so the browser can pick the smallest copy that stays sharp.
+const HERO_SIZES = "(min-width: 1464px) 1400px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)";
+const STRIP_SIZES = "(min-width: 640px) 19vw, 36vw";
+
+// True once the page has finished loading, when there is time to fetch what isn't showing yet.
+function usePageLoaded() {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const done = () => setLoaded(true);
+    if (document.readyState === "complete") {
+      done();
+      return undefined;
+    }
+    window.addEventListener("load", done);
+    return () => window.removeEventListener("load", done);
+  }, []);
+  return loaded;
+}
+
 export default function Hero({ items, index, onSelect, onStep, showPlaceholders = false }) {
   const touch = useRef(null);
+  const pageLoaded = usePageLoaded();
   const current = items[index] || null;
   const emptySlots = showPlaceholders ? Math.max(0, 5 - items.length) : 0;
 
@@ -27,7 +47,7 @@ export default function Hero({ items, index, onSelect, onStep, showPlaceholders 
         <AmbientLight url={current?.image_url} />
 
         {items.length > 0 ? (
-          // Every featured image stays stacked here, so changing one is an instant crossfade.
+          // The featured images are stacked here once the page has loaded, so changing one is an instant crossfade.
           <div className="relative z-10 aspect-video w-full overflow-hidden rounded-xl">
             {items.map((thumb, i) => (
               <div
@@ -35,13 +55,19 @@ export default function Hero({ items, index, onSelect, onStep, showPlaceholders 
                 aria-hidden={i !== index}
                 className={`hero-image absolute inset-0 ${i === index ? "opacity-100" : "opacity-0"}`}
               >
-                <Image
-                  src={thumb.image_url}
-                  alt={thumb.title || "Minecraft thumbnail"}
-                  fittingType="fit"
-                  loading={i === 0 ? "eager" : "lazy"}
-                  className="h-full w-full object-contain"
-                />
+                {(i === index || pageLoaded) && (
+                  <Image
+                    sizes={HERO_SIZES}
+                    srcSet={thumb.image_srcset}
+                    src={thumb.image_url}
+                    alt={thumb.title || "Minecraft thumbnail"}
+                    fittingType="fit"
+                    loading="eager"
+                    fetchPriority={i === 0 ? "high" : "low"}
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
+                )}
               </div>
             ))}
           </div>
@@ -71,9 +97,11 @@ export default function Hero({ items, index, onSelect, onStep, showPlaceholders 
               }`}
             >
               <Image
+                sizes={STRIP_SIZES}
+                srcSet={thumb.image_srcset}
                 src={thumb.image_url}
                 alt=""
-                loading="lazy"
+                loading="eager"
                 fittingType="fit"
                 className="aspect-video w-full object-contain"
               />

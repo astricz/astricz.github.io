@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import siteImages from "./pages/images.plugin.js";
 
 const SITE = "https://astricz.github.io";
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
@@ -35,7 +36,11 @@ function siteDetails() {
 export default defineConfig({
   root: path("./pages"),
   base: "/",
-  plugins: [react(), siteDetails()],
+  plugins: [
+    react(),
+    siteDetails(),
+    siteImages({ contentFile: path("./pages/content.json"), publicDir: path("./pages/public") }),
+  ],
   resolve: {
     alias: [
       // The admin screens are the Base44 app's own. These three swap Base44 for GitHub underneath them.
