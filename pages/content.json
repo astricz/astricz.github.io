@@ -1,0 +1,59 @@
+{
+  "settings": {
+    "logo_dark_url": "",
+    "logo_white_url": "/logo-white.png",
+    "discord_username": "astricz",
+    "discord_user_id": "",
+    "socials": []
+  },
+  "thumbnails": [
+    {
+      "title": "How I made 100B on DonutSMP",
+      "creator_name": "",
+      "video_url": "",
+      "image_url": "/thumbnails/donutsmp-100b.jpg",
+      "before_image_url": "",
+      "published": true
+    },
+    {
+      "title": "Minecraft Bingo",
+      "creator_name": "",
+      "video_url": "",
+      "image_url": "/thumbnails/bingo.jpg",
+      "before_image_url": "",
+      "published": true
+    },
+    {
+      "title": "Admin Abuse",
+      "creator_name": "",
+      "video_url": "",
+      "image_url": "/thumbnails/admin-abuse.jpg",
+      "before_image_url": "",
+      "published": true
+    },
+    {
+      "title": "The Purge",
+      "creator_name": "",
+      "video_url": "",
+      "image_url": "/thumbnails/the-purge.jpg",
+      "before_image_url": "",
+      "published": true
+    },
+    {
+      "title": "King",
+      "creator_name": "",
+      "video_url": "",
+      "image_url": "/thumbnails/king.jpg",
+      "before_image_url": "",
+      "published": true
+    },
+    {
+      "title": "Guess the Pro",
+      "creator_name": "",
+      "video_url": "",
+      "image_url": "/thumbnails/guess-the-pro.jpg",
+      "before_image_url": "",
+      "published": true
+    }
+  ]
+}

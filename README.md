@@ -2,7 +2,7 @@
 
 Live at https://astricz.github.io/
 
-**Add a thumbnail to the live site:** put a 1280x720 image in `pages/public/thumbnails`, add a line to `pages/content.js`, and push. GitHub publishes it automatically.
+**Change the live site:** use https://astricz.github.io/admin/. It saves to `pages/content.json` and `pages/public/thumbnails`, and GitHub publishes every change on `main` automatically.
 
 The same design also runs as a Base44 app with its own admin page. The rest of this file is about that version.
 
