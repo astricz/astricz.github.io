@@ -1,0 +1,74 @@
+{
+  "name": "Thumbnail",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Thumbnail title, shown under the big view"
+    },
+    "creator_name": {
+      "type": "string",
+      "description": "The YouTuber this thumbnail was made for"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "Optional link to the video"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "SMP",
+        "PvP",
+        "Challenge",
+        "Story"
+      ],
+      "enumColors": [
+        "blue",
+        "red",
+        "yellow",
+        "purple"
+      ]
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Finished thumbnail (public URL)"
+    },
+    "before_image_url": {
+      "type": "string",
+      "description": "Optional raw in-game shot for the before/after slider"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    },
+    "published": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 8% 5%;
+    --foreground: 0 0% 100%;
+    --card: 240 6% 8%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 6% 8%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 240 8% 5%;
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 6% 12%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 16%;
+    --input: 240 6% 16%;
+    --ring: 0 0% 100%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-body;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The first screen fits the window: the frame's width follows the viewport height,
+   so the bar, 16:9 thumbnail, title and thumbnail row end above the fold. */
+.site-frame {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .site-frame {
+    width: min(100%, max(680px, calc((100svh - 200px) * 1.48148)));
+    margin-inline: auto;
+  }
+}
+
+/* The ambient light never pushes the page sideways. */
+.page-shell {
+  overflow-x: clip;
+}
+
+.page-shell :focus-visible,
+.viewer :focus-visible {
+  outline: 3px solid hsl(var(--foreground));
+  outline-offset: 4px;
+}
+
+/* The light: a blurred copy of the thumbnail that slowly breathes behind it. */
+.ambient-light {
+  opacity: 0.8;
+  filter: blur(80px) saturate(1.6);
+  will-change: transform;
+}
+
+.ambient-light.is-small {
+  opacity: 0.7;
+  filter: blur(32px) saturate(1.5);
+}
+
+.ambient-light.is-floor {
+  opacity: 0.55;
+  filter: blur(110px) saturate(1.6);
+}
+
+#contact {
+  overflow-y: clip;
+}
+
+.ambient-layer {
+  animation: ambient-in 600ms ease-out both;
+}
+
+@keyframes ambient-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ambient-breathe {
+  from {
+    transform: scale(0.96);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.hero-image {
+  transition: opacity 350ms ease-out;
+}
+
+.thumb-strip {
+  scrollbar-width: none;
+}
+
+.thumb-button {
+  opacity: 0.6;
+  transition: opacity 200ms ease-out;
+}
+
+.thumb-button:hover,
+.thumb-button:focus-visible,
+.thumb-button.is-selected {
+  opacity: 1;
+}
+
+.thumb-button.is-selected {
+  outline: 3px solid hsl(var(--foreground));
+  outline-offset: 3px;
+}
+
+/* Each piece of work lights up in its own colors. */
+.work-light {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.work-item:hover .work-light,
+.work-item:focus-visible .work-light {
+  opacity: 1;
+}
+
+.work-item:focus-visible {
+  outline-offset: 10px;
+  border-radius: 4px;
+}
+
+.contact-name {
+  font-size: clamp(3.25rem, 13vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.viewer-frame {
+  width: min(calc(100% - 40px), calc((100svh - 170px) * 1.7778));
+  min-width: min(calc(100% - 40px), 480px);
+  margin-inline: auto;
+}
+
+.compare:has(input:focus-visible) .compare-line {
+  outline: 3px solid hsl(var(--foreground));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-light:not(.is-small) {
+    animation: ambient-breathe 9s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-layer {
+    animation: none;
+  }
+
+  .hero-image,
+  .thumb-button,
+  .work-light {
+    transition: none;
+  }
+}
+
+/* Auth and admin screens sit on the site's light paper, whatever theme the app runs. */
+.paper-surface {
+  --background: 60 8% 92%;
+  --foreground: 0 0% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 8%;
+  --muted: 60 8% 90%;
+  --muted-foreground: 0 0% 40%;
+  --secondary: 60 8% 88%;
+  --secondary-foreground: 0 0% 8%;
+  --accent: 60 8% 88%;
+  --accent-foreground: 0 0% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 8%;
+  --border: 60 6% 85%;
+  --input: 60 6% 85%;
+  --primary: 0 0% 8%;
+  --primary-foreground: 60 8% 92%;
+  --ring: 0 0% 8%;
+  --destructive: 0 68% 42%;
+  --destructive-foreground: 60 8% 92%;
+}
