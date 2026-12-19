@@ -13,7 +13,6 @@ export const thumbnails = [
   { title: "How I made 100B on DonutSMP", image_url: "/thumbnails/donutsmp-100b.jpg" },
   { title: "Admin Abuse", image_url: "/thumbnails/admin-abuse.jpg" },
   { title: "The Purge", image_url: "/thumbnails/the-purge.jpg" },
-  { title: "Roulette", image_url: "/thumbnails/roulette.jpg" },
   { title: "King", image_url: "/thumbnails/king.jpg" },
   { title: "Guess the Pro", image_url: "/thumbnails/guess-the-pro.jpg" },
 ].map((thumb) => ({ id: thumb.image_url, ...thumb }));
