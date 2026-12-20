@@ -9,17 +9,17 @@
   "thumbnails": [
     {
       "title": "How I made 100B on DonutSMP",
-      "creator_name": "",
+      "creator_name": "Drevds",
       "video_url": "",
       "image_url": "/thumbnails/donutsmp-100b.jpg",
       "before_image_url": "",
       "published": true
     },
     {
-      "title": "Minecraft Bingo",
+      "title": "Playing a Skeppy Event Blind",
       "creator_name": "Oiiink",
       "video_url": "",
-      "image_url": "/thumbnails/bingo.jpg",
+      "image_url": "/thumbnails/skeppyeventblind-fbcc1b.jpg",
       "before_image_url": "",
       "published": true
     },
@@ -28,6 +28,14 @@
       "creator_name": "Oiiink",
       "video_url": "https://youtu.be/ICfI2Hl9dzE?si=XFxPu17lVt9E4MxH",
       "image_url": "/thumbnails/king.jpg",
+      "before_image_url": "",
+      "published": true
+    },
+    {
+      "title": "Minecraft Bingo",
+      "creator_name": "Oiiink",
+      "video_url": "",
+      "image_url": "/thumbnails/bingo.jpg",
       "before_image_url": "",
       "published": true
     },
@@ -52,14 +60,6 @@
       "creator_name": "Astricz",
       "video_url": "",
       "image_url": "/thumbnails/the-purge.jpg",
-      "before_image_url": "",
-      "published": true
-    },
-    {
-      "title": "SkeppyEventBlind",
-      "creator_name": "",
-      "video_url": "",
-      "image_url": "/thumbnails/skeppyeventblind-fbcc1b.jpg",
       "before_image_url": "",
       "published": true
     }
