@@ -8,6 +8,14 @@
   },
   "thumbnails": [
     {
+      "title": "Oiiink vs Drevds",
+      "creator_name": "Drevds",
+      "video_url": "",
+      "image_url": "/thumbnails/oiiink-drevds-duel-2k-watermarked-c6e4c0.jpg",
+      "before_image_url": "",
+      "published": true
+    },
+    {
       "title": "How I made 100B on DonutSMP",
       "creator_name": "Drevds",
       "video_url": "",
@@ -78,14 +86,6 @@
       "image_url": "/thumbnails/the-purge.jpg",
       "before_image_url": "",
       "published": false
-    },
-    {
-      "title": "oiiink drevds duel 2k watermarked",
-      "creator_name": "",
-      "video_url": "",
-      "image_url": "/thumbnails/oiiink-drevds-duel-2k-watermarked-c6e4c0.jpg",
-      "before_image_url": "",
-      "published": true
     }
   ]
 }
